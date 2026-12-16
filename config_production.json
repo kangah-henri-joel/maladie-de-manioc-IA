@@ -1,0 +1,20 @@
+{
+  "modele": "efficientnetb0_final_best.keras",
+  "img_size": 224,
+  "multiplicateurs_classes": [
+    0.8608392658682646,
+    0.9867472543971777,
+    1.099485961258987,
+    1.5750038189297022,
+    0.500273270720681
+  ],
+  "noms_classes": [
+    "CBB (Bact\u00e9riose)",
+    "CBSD (Striure brune)",
+    "CGM (Marbrure verte)",
+    "CMD (Mosa\u00efque)",
+    "Healthy (Saine)"
+  ],
+  "f1_macro_test": 0.68058365658368,
+  "exactitude_test": 0.8121875
+}
