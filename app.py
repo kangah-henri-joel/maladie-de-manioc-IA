@@ -23,12 +23,6 @@ from fpdf.enums import XPos, YPos
 from PIL import Image
 from tensorflow.keras.applications.efficientnet import preprocess_input
 
-try:  # Coller une image depuis le presse-papiers
-    from streamlit_paste_button import paste_image_button
-    PASTE_DISPONIBLE = True
-except Exception:  # pragma: no cover
-    PASTE_DISPONIBLE = False
-
 try:  # Logo vectoriel + rendu Pillow (même géométrie que logo_agbangna.png)
     from generate_logo import construire_svg, dessiner_logo
 except Exception:  # pragma: no cover
@@ -753,12 +747,10 @@ PAGES = ["🔬 Scanner", "📊 Analyses", "📚 Fiches Maladies", "ℹ️ À pro
 MODES = {
     "camera": "📸\nPrendre une photo",
     "galerie": "🖼️\nGalerie / Fichier",
-    "coller": "📋\nColler l'image",
 }
 DEFAUTS = {
     "camera_key": 0,
     "uploader_key": 0,
-    "paste_key": 0,
     "resultat": None,
     "historique": [],
     "mode": "camera",
@@ -776,7 +768,6 @@ def nouvelle_photo():
     st.session_state.dernier_hash = None
     st.session_state.camera_key += 1
     st.session_state.uploader_key += 1
-    st.session_state.paste_key += 1
     st.session_state.page = PAGES[0]
 
 
@@ -836,12 +827,12 @@ def zone_acquisition():
     <div class="agb-card">
       <h3>Analyser une feuille de manioc</h3>
       <p class="agb-muted">Choisissez une méthode : photo directe sur le terrain, image de la galerie,
-      ou image copiée dans le presse-papiers.</p>
+      ou image de la galerie.</p>
     </div>
     """)
 
     with st.container(key="modes"):
-        cols = st.columns(3)
+        cols = st.columns(2)
         for col, (mode, libelle) in zip(cols, MODES.items()):
             with col:
                 st.button(libelle, key=f"mode_{mode}", on_click=choisir_mode, args=(mode,),
@@ -862,33 +853,7 @@ def zone_acquisition():
         if fichier is not None:
             lancer_analyse(fichier.getvalue(), "Galerie / fichier")
 
-    else:
-        bloc_html("""
-        <div class="agb-card">
-          <p class="agb-muted">💻 <b>PC</b> : copiez une image (clic droit → <i>Copier l'image</i> ou capture d'écran),
-          puis touchez le bouton ci-dessous.<br>📱 <b>Mobile</b> : appui long sur une image → <i>Copier</i>,
-          puis touchez le bouton et choisissez <i>Coller</i>.</p>
-        </div>
-        """)
-        if PASTE_DISPONIBLE:
-            try:
-                colle = paste_image_button(
-                    "📋 Coller l'image depuis le presse-papiers",
-                    text_color="#FFFFFF",
-                    background_color="#2E7D32",
-                    hover_background_color="#1B5E20",
-                    key=f"paste_{st.session_state.paste_key}",
-                    errors="ignore",
-                )
-            except Exception:
-                colle = None
-                st.warning("Le collage n'est pas disponible sur ce navigateur. Utilisez « Galerie / Fichier ».")
-            if colle is not None and getattr(colle, "image_data", None) is not None:
-                buf = io.BytesIO()
-                colle.image_data.convert("RGB").save(buf, "PNG")
-                lancer_analyse(buf.getvalue(), "Presse-papiers")
-        else:
-            st.info("Composant de collage non installé (streamlit-paste-button). Utilisez « Galerie / Fichier ».")
+
 
     with st.expander("💡 Conseils pour une photo fiable"):
         bloc_html("<ul>" + "".join(f"<li>{c}</li>" for c in CONSEILS_PHOTO) + "</ul>")
