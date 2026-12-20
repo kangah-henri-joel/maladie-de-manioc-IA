@@ -1,0 +1,9 @@
+
+
+{
+  "class_names": [
+    "Manioc", 
+    "Non_Manioc"],
+  "img_size": [224, 224],
+  "seuil_manioc": 0.88
+}
