@@ -1,5 +1,6 @@
-streamlit>=1.38.0
-tensorflow-cpu>=2.16.0
-opencv-python-headless>=4.9.0
-numpy>=1.26.0
-pillow>=10.0.0fpdf2
+﻿streamlit
+numpy
+Pillow
+opencv-python-headless
+tensorflow
+fpdf2
