@@ -42,7 +42,6 @@ LOGO_SVG_PATH = os.path.join(BASE_DIR, "logo_agbangna.svg")
 APP_NOM = "Agba🌿n'gna"
 APP_SOUS_TITRE = "ML KANGAH & ABDALLAH"
 APP_VERSION = "1.2.1"
-# # # a8c4cba (fix: ajuster l'affichage de la limite d'upload et les derniers correctifs, avisez l'anader ou cnra avant l'utilisation de produit)
 
 
 def _url_application():
@@ -653,21 +652,30 @@ CSS = """
 [data-testid="stExpander"]{background:#fff;border:1px solid var(--agb-border) !important;border-radius:16px !important;}
 [data-testid="stImage"] img{border-radius:14px;border:1px solid var(--agb-border);}
 /* Barre de navigation inférieure */
-.st-key-nav_bas{position:fixed !important;left:0;right:0;bottom:0;z-index:1000;background:#FFFFFF;border-top:1px solid var(--agb-border);box-shadow:0 -6px 18px rgba(15,61,30,.08);padding:6px 6px calc(6px + env(safe-area-inset-bottom)) 6px;}
-.st-key-nav_bas [role="radiogroup"]{display:flex;flex-wrap:nowrap;justify-content:space-around;gap:4px;max-width:760px;margin:0 auto;}
-.st-key-nav_bas [role="radiogroup"] > label{flex:1 1 0;display:flex;justify-content:center;align-items:center;margin:0 !important;padding:8px 2px;min-height:54px;border-radius:12px;cursor:pointer;}
+.st-key-nav_bas{position:fixed !important;left:50% !important;right:auto !important;bottom:10px !important;transform:translateX(-50%) !important;width:fit-content !important;max-width:calc(100vw - 24px) !important;z-index:1000;background:#FFFFFF;border:1px solid var(--agb-border);border-radius:18px;box-shadow:0 8px 24px rgba(15,61,30,.12);padding:6px 8px calc(6px + env(safe-area-inset-bottom)) 8px;}
+.st-key-nav_bas [role="radiogroup"]{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:100%;margin:0 auto;}
+.st-key-nav_bas [role="radiogroup"] > label{flex:0 0 auto;display:flex;justify-content:center;align-items:center;margin:0 !important;padding:8px 14px;min-height:48px;border-radius:12px;cursor:pointer;white-space:nowrap;}
 .st-key-nav_bas [role="radiogroup"] > label > div:first-child{display:none !important;}
-.st-key-nav_bas [role="radiogroup"] > label p{font-size:.8rem;font-weight:600;text-align:center;white-space:normal;line-height:1.15;color:var(--agb-muted);margin:0;}
+.st-key-nav_bas [role="radiogroup"] > label p{font-size:.86rem;font-weight:600;text-align:center;white-space:nowrap;line-height:1.15;color:var(--agb-muted);margin:0;}
 .st-key-nav_bas [role="radiogroup"] > label:has(input:checked){background:#E8F5E9;}
 .st-key-nav_bas [role="radiogroup"] > label:has(input:checked) p{color:var(--agb-dark);font-weight:800;}
 .st-key-nav_bas [data-testid="stWidgetLabel"]{display:none;}
-/* Streamlit recent : options de radio dans un div intermediaire */
-.st-key-nav_bas [role="radiogroup"] > div{flex:1 1 0;min-width:0;display:flex;}
-.st-key-nav_bas [data-testid="stRadioOption"]{flex:1 1 0;width:100%;display:flex;justify-content:center;align-items:center;margin:0 !important;padding:8px 2px;min-height:54px;border-radius:12px;cursor:pointer;}
+/* Streamlit récent : options de radio dans un div intermédiaire */
+.st-key-nav_bas [role="radiogroup"] > div{flex:0 0 auto;min-width:0;display:flex;}
+.st-key-nav_bas [data-testid="stRadioOption"]{flex:0 0 auto;width:auto;display:flex;justify-content:center;align-items:center;margin:0 !important;padding:8px 14px;min-height:48px;border-radius:12px;cursor:pointer;white-space:nowrap;}
 .st-key-nav_bas [data-testid="stRadioOption"] > div > div:first-child:not([data-testid]){display:none !important;}
-.st-key-nav_bas [data-testid="stRadioOption"] p{font-size:.74rem;font-weight:600;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:normal;hyphens:none;line-height:1.15;color:var(--agb-muted);margin:0;}
+.st-key-nav_bas [data-testid="stRadioOption"] p{font-size:.86rem;font-weight:600;text-align:center;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;hyphens:none;line-height:1.15;color:var(--agb-muted);margin:0;}
 .st-key-nav_bas [data-testid="stRadioOption"][data-selected="true"]{background:#E8F5E9;}
 .st-key-nav_bas [data-testid="stRadioOption"][data-selected="true"] p{color:var(--agb-dark);font-weight:800;}
+@media (max-width:640px){
+  .st-key-nav_bas{left:0 !important;right:0 !important;bottom:0 !important;transform:none !important;width:100% !important;max-width:100vw !important;border-radius:0;border-left:none;border-right:none;border-bottom:none;box-shadow:0 -6px 18px rgba(15,61,30,.08);padding:6px 6px calc(6px + env(safe-area-inset-bottom)) 6px;}
+  .st-key-nav_bas [role="radiogroup"]{justify-content:space-around;gap:4px;width:100%;}
+  .st-key-nav_bas [role="radiogroup"] > label,
+  .st-key-nav_bas [role="radiogroup"] > div,
+  .st-key-nav_bas [data-testid="stRadioOption"]{flex:1 1 0;padding:8px 2px;min-height:54px;white-space:normal;}
+  .st-key-nav_bas [role="radiogroup"] > label p,
+  .st-key-nav_bas [data-testid="stRadioOption"] p{font-size:.74rem;white-space:normal;}
+}
 </style>
 """
 
@@ -859,8 +867,6 @@ def zone_acquisition():
                                    key=f"uploader_{st.session_state.uploader_key}")
         if fichier is not None:
             lancer_analyse(fichier.getvalue(), "Galerie / fichier")
-
-
 
     with st.expander("💡 Conseils pour une photo fiable"):
         bloc_html("<ul>" + "".join(f"<li>{c}</li>" for c in CONSEILS_PHOTO) + "</ul>")
