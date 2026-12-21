@@ -41,9 +41,6 @@ LOGO_SVG_PATH = os.path.join(BASE_DIR, "logo_agbangna.svg")
 
 APP_NOM = "Agba🌿n'gna"
 APP_SOUS_TITRE = "ML KANGAH & ABDALLAH"
-<<<<<<< HEAD
-
-=======
 APP_VERSION = "1.2.1"
 # # # a8c4cba (fix: ajuster l'affichage de la limite d'upload et les derniers correctifs, avisez l'anader ou cnra avant l'utilisation de produit)
 
