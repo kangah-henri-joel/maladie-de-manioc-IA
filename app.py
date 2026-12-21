@@ -40,7 +40,7 @@ LOGO_PNG_PATH = os.path.join(BASE_DIR, "logo_agbangna.png")
 LOGO_SVG_PATH = os.path.join(BASE_DIR, "logo_agbangna.svg")
 
 APP_NOM = "Agba🌿n'gna"
-APP_SOUS_TITRE = "Diagnostic IA du Manioc"
+APP_SOUS_TITRE = "ML KANGAH & ABDALLAH"
 APP_VERSION = "1.2.0"
 
 
