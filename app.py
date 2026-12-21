@@ -41,7 +41,11 @@ LOGO_SVG_PATH = os.path.join(BASE_DIR, "logo_agbangna.svg")
 
 APP_NOM = "Agba🌿n'gna"
 APP_SOUS_TITRE = "ML KANGAH & ABDALLAH"
-APP_VERSION = "1.2.0"
+<<<<<<< HEAD
+
+=======
+APP_VERSION = "1.2.1"
+# # # a8c4cba (fix: ajuster l'affichage de la limite d'upload et les derniers correctifs, avisez l'anader ou cnra avant l'utilisation de produit)
 
 
 def _url_application():
@@ -579,7 +583,12 @@ def generer_pdf(res):
         pdf.set_font("Helvetica", "", 9.5)
         pdf.write(5.2, _latin1(role + "\n"))
 
-    pdf.ln(3)
+    # La mention du modèle reste sur la page 1 s'il reste la place d'une ligne
+    if pdf.get_y() + 3 + 4.5 > 297 - 18:
+        pdf.set_auto_page_break(False)
+        pdf.ln(1)
+    else:
+        pdf.ln(3)
     pdf.set_font("Helvetica", "I", 8)
     pdf.set_text_color(110, 120, 110)
     pdf.multi_cell(0, 4.5, _latin1(
@@ -655,6 +664,13 @@ CSS = """
 .st-key-nav_bas [role="radiogroup"] > label:has(input:checked){background:#E8F5E9;}
 .st-key-nav_bas [role="radiogroup"] > label:has(input:checked) p{color:var(--agb-dark);font-weight:800;}
 .st-key-nav_bas [data-testid="stWidgetLabel"]{display:none;}
+/* Streamlit recent : options de radio dans un div intermediaire */
+.st-key-nav_bas [role="radiogroup"] > div{flex:1 1 0;min-width:0;display:flex;}
+.st-key-nav_bas [data-testid="stRadioOption"]{flex:1 1 0;width:100%;display:flex;justify-content:center;align-items:center;margin:0 !important;padding:8px 2px;min-height:54px;border-radius:12px;cursor:pointer;}
+.st-key-nav_bas [data-testid="stRadioOption"] > div > div:first-child:not([data-testid]){display:none !important;}
+.st-key-nav_bas [data-testid="stRadioOption"] p{font-size:.74rem;font-weight:600;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:normal;hyphens:none;line-height:1.15;color:var(--agb-muted);margin:0;}
+.st-key-nav_bas [data-testid="stRadioOption"][data-selected="true"]{background:#E8F5E9;}
+.st-key-nav_bas [data-testid="stRadioOption"][data-selected="true"] p{color:var(--agb-dark);font-weight:800;}
 </style>
 """
 
@@ -820,7 +836,7 @@ def zone_acquisition():
     bloc_html("""
     <div class="agb-card">
       <h3>Analyser une feuille de manioc</h3>
-      <p class="agb-muted">Choisissez une méthode : photo directe sur le terrain, image de la galerie,
+      <p class="agb-muted">Choisissez une méthode : photo directe sur le terrain
       ou image de la galerie.</p>
     </div>
     """)
@@ -1167,9 +1183,7 @@ def page_a_propos():
     <div class="agb-card">
       <h3>📲 Installer l'application sur votre téléphone</h3>
       <p class="agb-muted"><b>Android (Chrome)</b> : menu ⋮ → <i>Ajouter à l'écran d'accueil</i> / <i>Installer l'application</i>.<br>
-      <b>iPhone (Safari)</b> : bouton Partager → <i>Sur l'écran d'accueil</i>.<br>
-      <b>APK Android</b> : installez le fichier <code>Agba_ngna_v1.0.apk</code> reçu par WhatsApp ou Drive
-      (autoriser « sources inconnues » à la première installation).</p>
+      <b>iPhone (Safari)</b> : bouton Partager → <i>Sur l'écran d'accueil</i>.</p>
       <p class="agb-muted">🔗 Lien à partager : <a href="{APP_URL}" target="_blank">{APP_URL}</a></p>
     </div>
     <div class="agb-card">
