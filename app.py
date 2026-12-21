@@ -20,7 +20,7 @@ import streamlit.components.v1 as components
 import tensorflow as tf
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
-from PIL import Image
+from PIL import Image, ImageOps
 from tensorflow.keras.applications.efficientnet import preprocess_input
 
 try:  # Logo vectoriel + rendu Pillow (même géométrie que logo_agbangna.png)
@@ -40,8 +40,8 @@ LOGO_PNG_PATH = os.path.join(BASE_DIR, "logo_agbangna.png")
 LOGO_SVG_PATH = os.path.join(BASE_DIR, "logo_agbangna.svg")
 
 APP_NOM = "Agba🌿n'gna"
-APP_SOUS_TITRE = "ML KANGAH & ABDALLAH"
-APP_VERSION = "1.1.0"
+APP_SOUS_TITRE = "Diagnostic IA du Manioc"
+APP_VERSION = "1.2.0"
 
 
 def _url_application():
@@ -130,13 +130,12 @@ INFOS_CLASSES = {
         "actions": [
             "Arracher et brûler les plants fortement atteints, hors de la parcelle.",
             "Utiliser uniquement des boutures saines issues de parcelles indemnes.",
-            "Désinfecter les outils de coupe (eau de Javel diluée ou alcool) entre chaque plant.",
+            "Nettoyer et désinfecter les outils de coupe entre chaque plant.",
             "Éviter de travailler dans la parcelle quand le feuillage est mouillé.",
             "Pratiquer une rotation des cultures et privilégier des variétés tolérantes.",
         ],
         "produits": [
-            ("Eau de Javel diluée (10 %) ou alcool à 70°", "Désinfecte les machettes et sécateurs entre chaque plant pour bloquer la transmission."),
-            ("Fongicide/bactéricide cuprique (Hydroxyde ou Oxychlorure de cuivre)", "Protège le feuillage sain et freine la propagation bactérienne en saison des pluies."),
+            ("Avis technique", "Aucun produit n'est conseillé par l'application. Avant tout traitement, demandez l'avis d'un agent de l'ANADER ou du CNRA, qui indiquera un produit homologué et sa dose."),
         ],
     },
     1: {
@@ -157,38 +156,35 @@ INFOS_CLASSES = {
             "Arracher et détruire les plants infectés dès les premiers symptômes.",
             "Planter des boutures certifiées de variétés tolérantes.",
             "Récolter précocement les parcelles atteintes pour limiter les pertes.",
-            "Lutter contre les aleurodes et ne jamais prélever de boutures sur un plant suspect.",
+            "Surveiller les mouches blanches et ne jamais prélever de boutures sur un plant suspect.",
             "Signaler le cas aux services phytosanitaires / agents de vulgarisation.",
         ],
         "produits": [
-            ("Huile de neem ou savon noir potassique", "Réduit et repousse les mouches blanches (aleurodes) qui transmettent le virus."),
-            ("Insecticide homologué (ex. Acétamipride, sur avis technique)", "Contrôle les fortes pullulations de vecteurs en pépinière ou jeune plantation."),
+            ("Avis technique", "Aucun produit n'est conseillé par l'application. Avant tout traitement, demandez l'avis d'un agent de l'ANADER ou du CNRA, qui indiquera un produit homologué et sa dose."),
         ],
     },
     2: {
-        "nom": "Acariens verts (CGM)",
-        "nom_long": "Attaque d'acariens verts / marbrure verte",
+        "nom": "Marbrure verte (CGM)",
+        "nom_long": "Marbrure verte du manioc (Cassava Green Mottle)",
         "code": "CGM",
-        "agent": "Acarien vert du manioc (Mononychellus tanajoa)",
-        "emoji": "🕷️",
+        "agent": "Virus de la marbrure verte (catégorie CGM du corpus Kaggle 2020)",
+        "emoji": "🟢",
         "sain": False,
-        "gravite": "Modérée à élevée en saison sèche",
-        "transmission": "Vent, boutures et matériel végétal infestés, déplacements humains.",
+        "gravite": "Variable selon la variété et le stade du plant",
+        "transmission": "Principalement par les boutures infectées.",
         "symptomes": [
-            "Ponctuations chlorotiques jaunâtres (piqûres) donnant un aspect marbré.",
-            "Jeunes feuilles apicales réduites, déformées et rugueuses.",
-            "Défoliation de l'apex en saison sèche (aspect « chandelle »).",
+            "Marbrures et petites taches jaunâtres diffuses sur les folioles.",
+            "Folioles parfois déformées ou plus petites que la normale.",
+            "Symptômes proches de la mosaïque : une confirmation par un technicien est utile.",
         ],
         "actions": [
-            "Inspecter la face inférieure des jeunes feuilles à la loupe.",
-            "Planter tôt en saison des pluies avec des boutures saines.",
-            "Favoriser les prédateurs naturels (acarien Typhlodromalus aripo).",
-            "Éviter les insecticides à large spectre qui détruisent les auxiliaires.",
-            "Choisir des variétés tolérantes (feuilles pubescentes).",
+            "Faire confirmer le diagnostic par un agent agricole, car la mosaïque donne des signes proches.",
+            "Utiliser uniquement des boutures saines issues de parcelles indemnes.",
+            "Arracher et détruire les plants fortement atteints.",
+            "Surveiller les plants voisins pendant les semaines suivantes.",
         ],
         "produits": [
-            ("Acaricide spécifique homologué (ex. Abamectine)", "Élimine rapidement les acariens verts en cas d'infestation sévère."),
-            ("Soufre mouillable ou huile de neem", "Freine le développement des acariens tout en préservant les prédateurs naturels."),
+            ("Avis technique", "Aucun produit n'est conseillé par l'application. Avant tout traitement, demandez l'avis d'un agent de l'ANADER ou du CNRA, qui indiquera un produit homologué et sa dose."),
         ],
     },
     3: {
@@ -209,11 +205,10 @@ INFOS_CLASSES = {
             "Arracher précocement les plants malades et les repousses (« roguing »).",
             "Utiliser des boutures certifiées de variétés résistantes.",
             "Ne jamais prélever de boutures sur des plants présentant une mosaïque.",
-            "Limiter les populations d'aleurodes et isoler les nouvelles parcelles.",
+            "Surveiller les mouches blanches et isoler les nouvelles parcelles.",
         ],
         "produits": [
-            ("Huile de neem ou savon insecticide", "Perturbe et réduit les populations de mouches blanches vectrices du virus."),
-            ("Insecticide systémique homologué (sur avis d'un agent)", "Protège les jeunes plants sains contre les piqûres d'aleurodes en zone à risque."),
+            ("Avis technique", "Aucun produit n'est conseillé par l'application. Avant tout traitement, demandez l'avis d'un agent de l'ANADER ou du CNRA, qui indiquera un produit homologué et sa dose."),
         ],
     },
     4: {
@@ -234,8 +229,7 @@ INFOS_CLASSES = {
             "Conserver de bonnes pratiques d'hygiène (outils propres, désherbage).",
         ],
         "produits": [
-            ("Compost bien décomposé ou engrais NPK équilibré", "Soutient la croissance vigoureuse et la résistance naturelle du manioc."),
-            ("Eau de Javel diluée (10 %)", "Désinfecte préventivement les outils de taille et de récolte."),
+            ("Prévention", "Continuez à surveiller le champ chaque semaine ; ce plant peut servir de source de boutures saines."),
         ],
     },
 }
@@ -268,7 +262,7 @@ def verifier_manioc(img_rgb):
     """Gardien binaire MobileNetV2 : 0 = Manioc, 1 = Non_Manioc.
     Le preprocess_input MobileNetV2 est déjà intégré dans manioc_vs_autre.keras.
     """
-    img_resized = cv2.resize(img_rgb, GUARD_IMG_SIZE)
+    img_resized = cv2.resize(img_rgb, GUARD_IMG_SIZE, interpolation=cv2.INTER_AREA)
     arr = np.expand_dims(img_resized.astype(np.float32), axis=0)
     pred = guard_model.predict(arr, verbose=0)
     proba_manioc = 1.0 - float(pred[0][0])
@@ -329,7 +323,7 @@ def _maintenant():
 
 def analyser_image(image_bytes, source):
     """Pipeline complet : ExG -> Gardien Manioc vs Autre -> prédiction calibrée -> Grad-CAM."""
-    image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+    image = ImageOps.exif_transpose(Image.open(io.BytesIO(image_bytes))).convert("RGB")  # photo redressee
     img_np = np.array(image)
     horodatage = _maintenant()
     affichage = _reduire(img_np)
@@ -358,7 +352,7 @@ def analyser_image(image_bytes, source):
         return res
 
     # 2. Prétraitement et prédiction calibrée (EfficientNetB0)
-    img_resized = cv2.resize(img_np, (IMG_SIZE, IMG_SIZE))
+    img_resized = cv2.resize(img_np, (IMG_SIZE, IMG_SIZE), interpolation=cv2.INTER_AREA)
     img_batch = preprocess_input(np.expand_dims(img_resized.astype(np.float32), axis=0))
 
     probs_brutes = model.predict(img_batch, verbose=0)[0]
@@ -577,7 +571,7 @@ def generer_pdf(res):
         pdf.multi_cell(176, 5.2, _latin1(f"{k}. {a}"), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(1)
     pdf.set_font("Helvetica", "B", 9.5)
-    pdf.cell(0, 5.5, _latin1("Produits recommandés et rôle :"), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 5.5, _latin1("Avant tout traitement :"), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     for prod, role in info["produits"]:
         pdf.set_x(19)
         pdf.set_font("Helvetica", "B", 9.5)
@@ -920,7 +914,7 @@ def carte_diagnostic(res):
             f'{SEUIL_CONFIANCE * 100:.0f} % — Mesures préventives suggérées</b>'
             '<div style="margin-top:6px;font-weight:700;font-size:.88rem;">🚜 Mesures à prendre</div>'
             f'<ol>{"".join(f"<li>{html.escape(a)}</li>" for a in info["actions"])}</ol>'
-            '<div style="font-weight:700;font-size:.88rem;">🧪 Produits recommandés et rôle</div>'
+            '<div style="font-weight:700;font-size:.88rem;">🧪 Avant tout traitement</div>'
             f'<ul>{produits_html}</ul></div>'
         )
     else:
@@ -931,7 +925,7 @@ def carte_diagnostic(res):
             f'<ul>{"".join(f"<li>{html.escape(s)}</li>" for s in info["symptomes"])}</ul>'
             '<div style="font-weight:700;font-size:.88rem;">🚜 Actions terrain immédiates</div>'
             f'<ol>{"".join(f"<li>{html.escape(a)}</li>" for a in info["actions"])}</ol>'
-            '<div style="font-weight:700;font-size:.88rem;">🧪 Produits recommandés et rôle</div>'
+            '<div style="font-weight:700;font-size:.88rem;">🧪 Avant tout traitement</div>'
             f'<ul>{produits_html}</ul></div>'
         )
 
